@@ -1,9 +1,17 @@
 const fs = require("fs");
 const path = require("path");
 
-const outputDir = path.join(__dirname, "generated-music");
-
 const musicCatalog = [
+  {
+    artist: "The Midnight Echo",
+    songs: [
+      "Neon Horizon",
+      "City After Rain",
+      "Velvet Satellite",
+      "Glass Passenger",
+      "Midnight Compass"
+    ]
+  },
   {
     artist: "Clara Vance",
     songs: [
@@ -15,46 +23,34 @@ const musicCatalog = [
     ]
   },
   {
-    artist: "The Beatles",
+    artist: "Solaris Collective",
     songs: [
-        "Here comes the sun",
-        "let it be",
-        "come together",
-        " Hey jude",
-        "yesterday",
-
-    ]
-  },
-  {
-    artist: "Oasis",
-    songs: [
-        "Wonderwall",
-        "Dont look back in anger",
-        "champagne suvernova",
-        "stand by me",
-        "Supersonic"
+      "Static Pulse",
+      "Orbiting Slow",
+      "Amber Frequency",
+      "Parallel Dawn",
+      "Deep Current"
     ]
   }
 ];
 
-function generateMusicFiles(catalog, targetDir) {
-  fs.mkdirSync(targetDir, { recursive: true });
+function generateMusicFiles(catalog) {
+  const createdFiles = [];
 
-  const fileEntries = catalog.flatMap((entry) =>
-    entry.songs.map((song) => ({
-      fileName: `${entry.artist} - ${song}.mp3`,
-      content: `Dummy MP3 file | Artist: ${entry.artist} | Title: ${song}\n`
-    }))
-  );
+  catalog.forEach((entry) => {
+    entry.songs.forEach((song) => {
+      const fileName = `${entry.artist} - ${song}.mp3`;
+      const filePath = path.join(__dirname, fileName);
+      const content = `Dummy MP3 file | Artist: ${entry.artist} | Title: ${song}\n`;
 
-  fileEntries.forEach((item) => {
-    const filePath = path.join(targetDir, item.fileName);
-    fs.writeFileSync(filePath, item.content, "utf8");
+      fs.writeFileSync(filePath, content, "utf8");
+      createdFiles.push(fileName);
+    });
   });
 
-  return fileEntries.map((item) => item.fileName);
+  return createdFiles;
 }
 
-const createdFiles = generateMusicFiles(musicCatalog, outputDir);
-console.log(`Total generated files: ${createdFiles.length}`);
-console.log(createdFiles);
+const files = generateMusicFiles(musicCatalog);
+console.log(`Total generated files: ${files.length}`);
+console.log(files);
