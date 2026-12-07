@@ -1,0 +1,12 @@
+{
+  "name": "node1",
+  "version": "1.0.0",
+  "description": "Generated music",
+  "license": "ISC",
+  "author": "Tirta",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
