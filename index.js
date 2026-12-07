@@ -5,16 +5,6 @@ const outputDir = path.join(__dirname, "generated-music");
 
 const musicCatalog = [
   {
-    artist: "The Midnight Echo",
-    songs: [
-      "Neon Horizon",
-      "City After Rain",
-      "Velvet Satellite",
-      "Glass Passenger",
-      "Midnight Compass"
-    ]
-  },
-  {
     artist: "Clara Vance",
     songs: [
       "Paper Lanterns",
@@ -22,16 +12,6 @@ const musicCatalog = [
       "Golden Hour Drift",
       "Echoes in Blue",
       "Sunday Letter"
-    ]
-  },
-  {
-    artist: "Solaris Collective",
-    songs: [
-      "Static Pulse",
-      "Orbiting Slow",
-      "Amber Frequency",
-      "Parallel Dawn",
-      "Deep Current"
     ]
   },
   {
